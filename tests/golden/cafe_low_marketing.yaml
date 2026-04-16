@@ -1,0 +1,27 @@
+# Golden fixture: 카페 × 마케팅 병목
+# 실제 LLM 호출 시 (OPENAI_API_KEY / GEMINI_API_KEY 설정 필요) Phase 2 test_agents_eval.py 가 사용.
+industry: 카페/베이커리
+revenue_band: 1-5억
+employees: 3
+revenue_trend_3m: 감소
+owner_dependency: 높음
+free_text: |
+  역세권 5평 테이크아웃 카페. 주 고객은 20-30대 직장인. 최근 3개월 매출이 줄고 있고
+  신규 유입이 거의 없다. 네이버 플레이스만 운영 중이고 인스타 계정은 방치 상태.
+  메뉴는 에스프레소와 시그니처 라떼 중심. 단골은 있으나 객단가가 낮음.
+default_score: 3
+overrides:
+  Q19: 1  # 주력 채널 다양성 부족
+  Q20: 2
+  Q21: 1  # 광고 성과 미측정
+  Q22: 2
+  Q23: 2
+  Q24: 1  # 전환율 측정 미실시
+expected:
+  bottleneck_primary_in: [marketing, strategy]
+  bm_type_in: [거래, 프로젝트, 하이브리드]
+  required_fields:
+    - bottleneck.headline
+    - bottleneck.evidence_items
+    - bm_card.proposal
+    - prescriptions.immediate

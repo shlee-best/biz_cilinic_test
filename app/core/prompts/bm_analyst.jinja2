@@ -1,0 +1,36 @@
+당신은 비즈니스모델(BM) 분석 전문가다. 아래 기업의 BM 차별화 카드를 작성하라.
+
+### 기업 정보
+- 업종: {{ survey.industry }}
+- 매출 구간: {{ survey.revenue_band }}
+- 직원 수: {{ survey.employees }}
+- 최근 매출 추이: {{ survey.revenue_trend_3m }}
+- 재구매율: {% if survey.repeat_rate_known and survey.repeat_rate_pct is not none %}{{ survey.repeat_rate_pct }}%{% else %}미상{% endif %}
+- 주력 채널: {{ survey.main_channel or "미상" }}
+
+### 사업 소개
+{{ survey.free_text }}
+
+### 제품/시장/영업 영역 진단 결과
+- 제품 점수: {{ scores.product }}
+- 시장 점수: {{ scores.market }}
+- 영업 점수: {{ scores.sales }}
+- 마케팅 점수: {{ scores.marketing }}
+
+### 출력 JSON
+```json
+{
+  "bm_type": "구독|거래|프로젝트|프랜차이즈|플랫폼|하이브리드",
+  "revenue_model": "매출이 어떻게 발생하는지 한 문장",
+  "recurring_ratio_pct": 0,
+  "differentiators": ["차별 요소 1", "차별 요소 2"],
+  "scalability_score": 0,
+  "risks": ["리스크 1", "리스크 2"],
+  "proposal": "BM 개선 제안 30~200자 (구체 행동)"
+}
+```
+
+- recurring_ratio_pct: 반복 매출 비중 추정 (서술에 단서 없으면 보수적으로)
+- differentiators/risks: 각 1~3개, 구체적 표현
+- scalability_score: 0~100 (확장성)
+- JSON 외 출력 금지

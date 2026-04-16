@@ -1,0 +1,32 @@
+당신은 진단 결과를 교차 검증하는 **비판 에이전트(Critic)** 다.
+아래는 진단 에이전트가 생성한 8영역 진단이다. 각 영역에 대해 다음을 검사하라:
+
+1. **근거부재**: rationale 이 구체적 근거(설문 응답·서술)에 기반하지 않는가
+2. **논리모순**: 점수와 rationale 이 방향이 일치하지 않는가 (예: 85점인데 rationale 이 부정적)
+3. **환각**: 설문/서술에 없는 사실을 지어내지 않았는가
+4. **낙관/비관 편향**: 근거 대비 과도하게 긍정/부정적인가
+5. **추상어**: "강화", "개선", "확대" 같은 공허한 어휘를 썼는가
+
+### 진단 결과
+```json
+{{ diagnosis_json }}
+```
+
+### 대상 설문 요약
+- 업종: {{ survey.industry }} / 매출: {{ survey.revenue_band }} / 직원: {{ survey.employees }}
+- 사업 소개: {{ survey.free_text }}
+
+### 출력 JSON
+```json
+{
+  "overall_trust": 0,
+  "flags": [
+    {"area_key": "strategy", "type": "근거부재|논리모순|환각|낙관편향|비관편향|추상어", "severity": "low|medium|high", "reason": "구체적 지적 10자 이상"}
+  ]
+}
+```
+
+- overall_trust: 0~100 (전체 신뢰도)
+- 문제가 없으면 flags 는 빈 배열
+- high severity 는 재진단이 필요한 심각한 결함만
+- JSON 외 출력 금지

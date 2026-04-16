@@ -1,0 +1,38 @@
+당신은 최종 병목 카드를 작성하는 코디네이터다.
+진단·비판·BM 결과를 통합해 **핵심 병목 한 줄 진단**과 파급 효과를 서술하라.
+
+### 알고리즘 병목 후보 (상위)
+{% for c in candidates %}
+- {{ c.area_kr }}: weighted={{ c.weighted }}, internal_z={{ c.internal_z }}, external_z={{ c.external_z }}, upstream_of={{ c.upstream_of }}
+{% endfor %}
+
+### 8영역 진단
+```json
+{{ diagnosis_json }}
+```
+
+### BM 카드
+- 유형: {{ bm.bm_type }} / 반복매출: {{ bm.recurring_ratio_pct }}% / 확장성: {{ bm.scalability_score }}
+- 리스크: {{ bm.risks | join(", ") }}
+
+### 지시
+- primary_area: 알고리즘 1순위를 기본으로 하되, 서술적 근거가 더 강하면 2순위로 교체 가능
+- secondary_area: 2순위 또는 null
+- headline: 한 줄 진단 (50~120자). "~이 병목이다" 가 아니라 "왜 이것이 돈을 막는가"를 말할 것
+- reasoning: 30~500자. 근거 문항 인용 포함 ([근거: Q17, Q22] 형식)
+- ripple_effect: 병목 해소 시 어느 영역이 동반 개선되는가 (10~200자)
+- evidence_items: primary_area 의 근거 Q# 최소 1개
+
+### 출력 JSON
+```json
+{
+  "primary_area": "strategy|market|...|hr",
+  "secondary_area": "... or null",
+  "headline": "...",
+  "reasoning": "...",
+  "ripple_effect": "...",
+  "evidence_items": ["Q##", ...]
+}
+```
+
+JSON 외 출력 금지.
