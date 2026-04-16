@@ -1,0 +1,34 @@
+# Golden fixture: 음식점 × 운영 병목 (대표 의존·표준화 부재)
+industry: 음식점
+revenue_band: 1-5억
+employees: 6
+revenue_trend_3m: 감소
+owner_dependency: 매우높음
+pnl_monthly_checked: false
+cost_structure_known: false
+free_text: |
+  30평 한식 다이닝. 대표 셰프가 직접 조리·발주·인사·마감까지 모두 담당하고 있다.
+  주방 매뉴얼이 없어 주말 피크 시간대 대기·서비스 품질이 일정치 않다. 최근 구인난과
+  이직이 잦고, 대표가 자리를 비우면 매출이 즉각 하락하는 구조. 원가 관리가 주먹구구라
+  메뉴별 수익성이 애매하다.
+default_score: 3
+overrides:
+  Q31: 1   # 매뉴얼 없음 ★
+  Q32: 1   # 대표 공백 시 붕괴 ★
+  Q33: 2
+  Q34: 2
+  Q35: 2
+  Q36: 2
+  Q37: 2
+  Q38: 1   # 원가 구조 모름
+  Q43: 2
+  Q44: 2
+  Q46: 2
+expected:
+  bottleneck_primary_in: [operations, hr, finance]
+  bm_type_in: [거래, 프랜차이즈, 하이브리드]
+  required_fields:
+    - bottleneck.headline
+    - bottleneck.reasoning
+    - bottleneck.ripple_effect
+    - prescriptions.immediate

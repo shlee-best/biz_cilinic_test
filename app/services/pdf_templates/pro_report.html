@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"/>
+<title>경영 클리닉 Pro 리포트</title>
+<style>
+  @page { size: A4; margin: 22mm 18mm; }
+  body {
+    font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+    color: #111; font-size: 10.5pt; line-height: 1.55;
+  }
+  h1 { font-size: 20pt; margin: 0 0 4pt; }
+  h2 { font-size: 13pt; margin-top: 18pt; border-bottom: 1.5pt solid #111;
+       padding-bottom: 3pt; }
+  h3 { font-size: 11pt; margin-top: 12pt; color: #333; }
+  .meta { color: #555; font-size: 9pt; margin-bottom: 12pt; }
+  .card {
+    border: 1pt solid #d0d0d0; border-radius: 6pt;
+    padding: 10pt 12pt; margin: 8pt 0; page-break-inside: avoid;
+  }
+  .card.warn { border-color: #b97e00; background: #fff8e1; }
+  .card.info { border-color: #1f67b5; background: #eef4fb; }
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0; }
+  th, td { border: 1pt solid #ddd; padding: 5pt 7pt; text-align: left; font-size: 10pt; }
+  th { background: #f5f5f5; }
+  .tag {
+    display: inline-block; padding: 1pt 6pt; border-radius: 9pt;
+    background: #222; color: #fff; font-size: 8.5pt; margin-right: 4pt;
+  }
+  .muted { color: #666; font-size: 9pt; }
+  .evidence { color: #444; font-size: 9pt; margin-top: 4pt; }
+  .footer { margin-top: 20pt; font-size: 8.5pt; color: #777; text-align: right; }
+</style>
+</head>
+<body>
+
+<h1>경영 클리닉 Pro 리포트</h1>
+<div class="meta">
+  업종 {{ survey.industry }} · 매출대 {{ survey.revenue_band }} · 직원 {{ survey.employees }}명 · 생성 {{ generated_at }}<br/>
+  AI 신뢰도 {{ result.critic.overall_trust }}/100
+  {% if result.degraded %}<span class="tag">부분 자동 폴백</span>{% endif %}
+</div>
+
+<div class="card warn">
+  <h3>핵심 병목 — {{ area_kr.get(result.bottleneck.primary_area, result.bottleneck.primary_area) }}</h3>
+  <p><strong>{{ result.bottleneck.headline }}</strong></p>
+  <p>{{ result.bottleneck.reasoning }}</p>
+  <p class="muted"><strong>해소 시 파급효과</strong> · {{ result.bottleneck.ripple_effect }}</p>
+  <p class="evidence">근거 문항: {{ result.bottleneck.evidence_items | join(", ") }}</p>
+</div>
+
+<div class="card info">
+  <h3>BM 차별화 카드 · {{ result.bm_card.bm_type.value if result.bm_card.bm_type.value is defined else result.bm_card.bm_type }}</h3>
+  <p><strong>매출 모델</strong> · {{ result.bm_card.revenue_model }}</p>
+  <p><strong>반복매출 비중</strong> · {{ result.bm_card.recurring_ratio_pct }}%
+     &nbsp;|&nbsp; <strong>확장성</strong> · {{ result.bm_card.scalability_score }}/100</p>
+  <p><strong>차별화 요소</strong> · {{ result.bm_card.differentiators | join(" · ") }}</p>
+  <p><strong>리스크</strong> · {{ result.bm_card.risks | join(" · ") }}</p>
+  <p>{{ result.bm_card.proposal }}</p>
+</div>
+
+<h2>8영역 진단</h2>
+<table>
+  <tr><th>영역</th><th>점수</th><th>근거 Q#</th><th>해석</th></tr>
+  {% for a in result.areas %}
+  <tr>
+    <td>{{ area_kr.get(a.area_key, a.area_key) }}</td>
+    <td><strong>{{ a.score }}</strong></td>
+    <td>{{ a.evidence_items | join(", ") }}</td>
+    <td>{{ a.rationale }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<h2>처방 — 즉시 / 30일 / 90일</h2>
+{% for label, bucket in [("즉시(0~7일)", result.prescriptions.immediate),
+                         ("단기(30일)", result.prescriptions.short),
+                         ("중기(90일)", result.prescriptions.mid)] %}
+<h3>{{ label }}</h3>
+<table>
+  <tr><th>제목</th><th>실행</th><th>KPI</th><th>비용</th><th>담당</th></tr>
+  {% for rx in bucket %}
+  <tr>
+    <td>{{ rx.title }}</td>
+    <td>{{ rx.action }}</td>
+    <td>{{ rx.kpi }}</td>
+    <td>{{ rx.cost_band }}</td>
+    <td>{{ rx.owner }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endfor %}
+
+{% if result.critic.flags %}
+<h2>AI 크로스체크 플래그</h2>
+<table>
+  <tr><th>영역</th><th>유형</th><th>심각도</th><th>사유</th></tr>
+  {% for f in result.critic.flags %}
+  <tr>
+    <td>{{ area_kr.get(f.area_key, f.area_key) if f.area_key else "-" }}</td>
+    <td>{{ f.type }}</td>
+    <td>{{ f.severity }}</td>
+    <td>{{ f.reason }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endif %}
+
+<div class="footer">
+  © 경영 클리닉 AI 코파일럿 · 본 리포트는 AI 진단 결과이며 실제 집행 전 전문가 검토가 필요합니다.
+</div>
+
+</body>
+</html>

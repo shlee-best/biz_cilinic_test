@@ -1,0 +1,31 @@
+# Golden fixture: 제조업 × 재무 병목 (현금흐름 악화)
+industry: 제조업
+revenue_band: 10-50억
+employees: 18
+revenue_trend_3m: 감소
+owner_dependency: 매우높음
+pnl_monthly_checked: false
+cost_structure_known: false
+free_text: |
+  부품 CNC 가공 업체. 주요 고객은 대기업 1차 협력사 3곳. 최근 원자재·환율 상승으로
+  원가율이 급등했지만 납품 단가 재협상을 못하고 있다. 월 손익을 정기적으로 확인하지
+  않아 현금 바닥이 임박한 것을 뒤늦게 파악했다. 대표가 직접 수주·납기·품질까지 모두
+  관여하고 있어 업무 공백 위험이 크다.
+default_score: 3
+overrides:
+  Q37: 1   # 손익 월확인 안 함
+  Q38: 1   # 원가 구조 모름
+  Q39: 2   # 현금흐름 예측 취약
+  Q40: 1   # 매출 집중 리스크
+  Q41: 2
+  Q42: 2
+  Q32: 1   # 대표 1주일 공백 시 붕괴
+  Q33: 2
+expected:
+  bottleneck_primary_in: [finance, operations, strategy]
+  bm_type_in: [거래, 프로젝트, 하이브리드]
+  required_fields:
+    - bottleneck.headline
+    - bottleneck.evidence_items
+    - bm_card.proposal
+    - prescriptions.immediate

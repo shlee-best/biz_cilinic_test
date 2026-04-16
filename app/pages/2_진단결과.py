@@ -8,6 +8,7 @@ from app.core.config import AREA_KEY_TO_KR
 from app.core.schema import SurveyInput
 from app.data.repo_diagnosis import save_diagnosis
 from app.data.repo_survey import save_survey
+from app.services.gov_program import match_programs
 from app.ui.components import (
     bm_card,
     bottleneck_card,
@@ -86,7 +87,30 @@ prescription_tabs(result.prescriptions)
 # 5) 영역별 진단 근거
 diagnosis_detail(result)
 
-# 6) 수익화 CTA
+# 6) 정부지원사업 매칭
+st.markdown("### 🎯 병목·업종 기반 지원사업 추천")
+try:
+    programs = match_programs(
+        industry=survey.industry,
+        bottleneck_area=result.bottleneck.primary_area,
+        limit=5,
+    )
+    if programs:
+        for p in programs:
+            with st.container(border=True):
+                st.markdown(f"**{p.title}**  · {p.source}")
+                if p.summary:
+                    st.caption(p.summary)
+                cols = st.columns([3, 1, 1])
+                cols[0].markdown(f"[상세 보기]({p.url})")
+                cols[1].write(f"마감 {p.deadline or '상시'}")
+                cols[2].write(f"매칭 {p.match_score}")
+    else:
+        st.info("현재 매칭되는 공고가 없습니다. 관리자 페이지에서 RSS 동기화를 확인하세요.")
+except Exception as e:  # noqa: BLE001
+    st.caption(f"지원사업 매칭 오류: {e}")
+
+# 7) 수익화 CTA
 st.markdown("### 다음 단계")
 monetization_cta(AREA_KEY_TO_KR.get(result.bottleneck.primary_area, result.bottleneck.primary_area))
 

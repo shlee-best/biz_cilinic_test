@@ -1,0 +1,30 @@
+# Golden fixture: 소매유통 × 제품/서비스 병목 (차별화 부재)
+industry: 소매유통
+revenue_band: 5-10억
+employees: 8
+revenue_trend_3m: 정체
+owner_dependency: 높음
+pnl_monthly_checked: true
+cost_structure_known: true
+free_text: |
+  중소 오프라인·온라인 병행 셀렉트숍. 취급 상품이 대형 이커머스와 중복되어 가격 경쟁에
+  몰리고 있다. 큐레이션 관점의 상품 구성이나 PB 개발이 없어 뚜렷한 차별화 포인트가
+  없다. 객단가는 낮고 재방문율도 감소 추세. 마케팅은 네이버 쇼핑·인스타를 돌리지만
+  상품 자체가 평범해 전환이 낮다.
+default_score: 3
+overrides:
+  Q13: 2   # VP 불명확
+  Q14: 2   # 라인업 문제 해결 기준 설계 아님
+  Q15: 1   # 차별화 약함 ★
+  Q17: 2   # 가격 설계 부족
+  Q18: 2
+  Q24: 2
+  Q28: 2
+expected:
+  bottleneck_primary_in: [product, market, strategy]
+  bm_type_in: [거래, 하이브리드, 플랫폼]
+  required_fields:
+    - bottleneck.headline
+    - bm_card.revenue_model
+    - bm_card.proposal
+    - prescriptions.mid
